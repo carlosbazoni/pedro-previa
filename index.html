@@ -181,7 +181,7 @@
              role="group" aria-label="Filtrar imóveis por bairro"></div>
 
         <!-- Grade de imóveis -->
-        <ul id="imoveis-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></ul>
+        <ul id="imoveis-grid" class="grid md:grid-cols-2 gap-6"></ul>
 
         <!-- Mensagem quando o filtro não encontra nada, ou quando não há imóveis -->
         <div id="imoveis-vazio" class="hidden text-center bg-white rounded-2xl py-12 px-6 border border-escuro/10">
@@ -693,7 +693,7 @@
       return lerCsv(await resposta.text())
         .filter(l => l.ref && l.nome && !/^n[aã]o$/i.test(l.mostrar))
         .map(l => ({
-          ref: l.ref, nome: l.nome, bairro: l.bairro, tipo: l.tipo, descricao: l.descricao.replace(/\*\*/g, ""),
+          ref: l.ref, nome: l.nome, bairro: l.bairro, tipo: l.tipo, descricao: l.descricao,
           valor: numero(l.preco), quartos: numero(l.quartos), banheiros: numero(l.banheiros),
           vagas: numero(l.vagas), metragem: numero(l.metragem),
           financiavel: /^sim$/i.test(l.financiavel),
@@ -742,7 +742,7 @@
       const nome = escaparHtml(imovel.nome);
       const bairro = escaparHtml(imovel.bairro);
       const tipo = escaparHtml(imovel.tipo);
-      const descricao = escaparHtml(imovel.descricao);
+      const descricao = escaparHtml(imovel.descricao).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
       const ref = escaparHtml(imovel.ref || "");
 
       // Quartos só aparecem quando fazem sentido (terreno não tem).
@@ -816,12 +816,12 @@
     // Fotos do imóvel: arrasta para o lado no celular ou usa as setas.
     function montarGaleria(imovel, nome, bairro) {
       if (!imovel.fotos.length) {
-        return `<div class="w-full h-52 bg-escuro/10 flex items-center justify-center text-sm text-muted">Fotos em breve</div>`;
+        return `<div class="w-full aspect-[4/3] bg-escuro/10 flex items-center justify-center text-sm text-muted">Fotos em breve</div>`;
       }
       const total = imovel.fotos.length;
       const fotos = imovel.fotos.map((url, i) =>
         `<img src="${escaparHtml(url)}" alt="Foto ${i + 1} do imóvel: ${nome}, no bairro ${bairro}"
-              class="w-full h-52 object-cover shrink-0 snap-center" loading="lazy" width="800" height="600">`).join("");
+              class="w-full aspect-[4/3] object-cover shrink-0 snap-center cursor-zoom-in" loading="lazy" width="800" height="600">`).join("");
       const seta = (lado, passo, icone, rotulo) =>
         `<button type="button" data-passo="${passo}" aria-label="${rotulo}"
                  class="absolute ${lado} top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 text-escuro flex items-center justify-center">
@@ -835,8 +835,33 @@
         </div>`;
     }
 
+    // Foto em tela cheia, sem corte. Fecha com o X, a tecla Esc ou tocando fora.
+    function abrirFoto(fotos, indice) {
+      const janela = document.getElementById('foto-grande');
+      const img = janela.querySelector('img');
+      const mostrar = passo => {
+        indice = (indice + passo + fotos.length) % fotos.length;
+        img.src = fotos[indice].src;
+        img.alt = fotos[indice].alt;
+        janela.querySelector('p').textContent = `${indice + 1}/${fotos.length}`;
+      };
+      janela.onclick = evento => {
+        const botao = evento.target.closest('button');
+        if (botao?.dataset.passo) mostrar(Number(botao.dataset.passo));
+        else if (evento.target !== img) janela.close();
+      };
+      janela.onkeydown = evento => {
+        if (evento.key === 'ArrowLeft') mostrar(-1);
+        if (evento.key === 'ArrowRight') mostrar(1);
+      };
+      mostrar(0);
+      janela.showModal();
+    }
+
     function ativarGalerias() {
       elGrid.querySelectorAll('.galeria').forEach(galeria => {
+        const fotos = [...galeria.querySelectorAll('img')];
+        fotos.forEach((foto, i) => foto.addEventListener('click', () => abrirFoto(fotos, i)));
         const trilho = galeria.querySelector('.trilho');
         const contador = galeria.querySelector('.contador');
         galeria.querySelectorAll('[data-passo]').forEach(seta => {
@@ -1029,6 +1054,18 @@
     carregarVideoTopo();
     if (window.lucide) lucide.createIcons();
   </script>
+
+  <!-- Foto em tela cheia -->
+  <dialog id="foto-grande" aria-label="Foto ampliada"
+          class="bg-black/95 text-white w-full h-full max-w-full max-h-full p-0 m-0">
+    <div class="w-full h-full flex items-center justify-center">
+      <img src="" alt="" class="max-w-full max-h-full object-contain">
+    </div>
+    <button type="button" aria-label="Fechar foto" class="absolute top-3 right-3 w-12 h-12 rounded-full bg-white/20 text-2xl">✕</button>
+    <button type="button" data-passo="-1" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 text-3xl">‹</button>
+    <button type="button" data-passo="1" aria-label="Próxima foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 text-3xl">›</button>
+    <p class="absolute bottom-3 inset-x-0 text-center text-sm"></p>
+  </dialog>
 
   <!-- Script do Instagram, carregado uma única vez, no fim da página.
        Usamos https:// em vez de // para o embed também funcionar ao abrir
