@@ -973,15 +973,14 @@
     // ============================================================
     // VÍDEO DO TOPO
     // ============================================================
-    // Só carrega em tela grande, com internet boa e sem pedido de menos movimento.
+    // Só carrega com internet boa e sem pedido de menos movimento (o vídeo é leve).
     // Nos outros casos fica a foto.
     function carregarVideoTopo() {
       const video = document.getElementById('video-topo');
       const conexao = navigator.connection || {};
-      const telaPequena = window.matchMedia('(max-width: 767px)').matches;
       const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const internetFraca = conexao.saveData || /2g|3g/.test(conexao.effectiveType || '');
-      if (telaPequena || menosMovimento || internetFraca) return;
+      if (menosMovimento || internetFraca) return;
       video.muted = true;
       video.src = video.dataset.video;
       video.play().catch(() => {}); // se o navegador não deixar tocar, fica a foto
