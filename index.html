@@ -58,6 +58,17 @@
     @media (max-width: 400px) {
       .instagram-media { min-width: 0 !important; }
     }
+
+    /* Guias */
+    .guia summary:hover h3 { color: #7D5F2A; }
+    .guia[open] summary { border-bottom: 1px solid rgba(15, 33, 19, .1); margin-bottom: 1rem; }
+    .guia-texto { line-height: 1.7; color: #333; }
+    .guia-texto h4 { font-weight: 700; color: #0F2113; margin: 1.25rem 0 .5rem; }
+    .guia-texto ul { list-style: disc; padding-left: 1.25rem; }
+    .guia-texto ol { list-style: decimal; padding-left: 1.25rem; }
+    .guia-texto .nota { background: #F7F4EF; border-left: 3px solid #C79F62; padding: .5rem .75rem; font-size: .875rem; margin-bottom: .5rem; }
+    .guia-texto .relacionados { list-style: none; padding: 0; }
+    .guia-texto .relacionados a { display: block; padding: .5rem 0; border-bottom: 1px solid #eee; text-decoration: underline; }
   </style>
 </head>
 <body class="font-sans text-ink antialiased bg-bg">
@@ -87,6 +98,7 @@
         <li><a href="#imoveis" class="hover:text-ouro">Imóveis</a></li>
         <li><a href="#regioes" class="hover:text-ouro">Regiões</a></li>
         <li><a href="#sobre" class="hover:text-ouro">Sobre</a></li>
+        <li><a href="#guias" class="hover:text-ouro">Guias</a></li>
         <li><a href="#bastidores" class="hover:text-ouro">Bastidores</a></li>
         <li><a href="#contato" class="hover:text-ouro">Contato</a></li>
         <li>
@@ -104,6 +116,7 @@
       <li><a href="#imoveis" class="block py-1">Imóveis</a></li>
       <li><a href="#regioes" class="block py-1">Regiões</a></li>
       <li><a href="#sobre" class="block py-1">Sobre</a></li>
+      <li><a href="#guias" class="block py-1">Guias</a></li>
       <li><a href="#bastidores" class="block py-1">Bastidores</a></li>
       <li><a href="#contato" class="block py-1">Contato</a></li>
       <li>
@@ -119,11 +132,13 @@
   <main id="conteudo">
 
     <!-- ================= HERO ================= -->
-    <section id="topo" class="relative bg-escuro text-white bg-cover bg-center"
-             style="background-image: url('https://images.unsplash.com/photo-1762254923872-5bdc4210eb90?auto=format&fit=crop&w=1600&q=70');">
-      <div class="absolute inset-0 bg-escuro/85" aria-hidden="true"></div>
-      <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-10 items-center text-center lg:text-left">
-        <div>
+    <section id="topo" class="relative overflow-hidden bg-escuro text-white">
+      <!-- A foto (poster) aparece primeiro. O vídeo só é carregado pelo script, quando compensa. -->
+      <video id="video-topo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none"
+             poster="assets/placeholders/campeche.jpg" data-video="assets/corretor-pedro-paulo/sul-da-ilha.mp4" aria-hidden="true" tabindex="-1"></video>
+      <div class="absolute inset-0 bg-escuro/70" aria-hidden="true"></div>
+      <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-32 text-center lg:text-left">
+        <div class="max-w-xl mx-auto lg:mx-0">
         <p class="uppercase tracking-[0.25em] text-xs md:text-sm text-ouro mb-5">
           Campeche · Ribeirão da Ilha
         </p>
@@ -138,18 +153,16 @@
           <a href="#imoveis"
              class="inline-flex items-center justify-center gap-2 bg-ouro text-escuro px-8 py-3 rounded-full font-semibold hover:bg-ouro-hover">
             <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
-            Ver imóveis
+            Quero comprar
           </a>
-          <a data-whatsapp href="#" target="_blank" rel="noopener"
+          <a href="#vender"
              class="inline-flex items-center justify-center gap-2 border-2 border-ouro text-ouro px-8 py-3 rounded-full font-semibold hover:bg-ouro hover:text-escuro">
-            <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i>
-            Falar comigo
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            Quero vender
           </a>
         </div>
           <p class="mt-8 text-sm text-white/70">CRECI 77116F · House Floripa Real Estate · Campeche e Ribeirão da Ilha</p>
         </div>
-        <img src="assets/placeholders/campeche.jpg" alt="Praia do Campeche, em Florianópolis"
-             class="hidden lg:block w-full aspect-[4/3] object-cover object-bottom rounded-2xl ring-1 ring-ouro/40" width="600" height="400">
       </div>
     </section>
 
@@ -417,6 +430,70 @@
       </div>
     </section>
 
+    <!-- ================= GUIAS ================= -->
+    <section id="guias" class="py-16 md:py-20">
+      <div class="max-w-3xl mx-auto px-4">
+        <header class="text-center mb-10">
+          <h2 class="font-display text-2xl md:text-4xl font-bold mb-3">Guias do sul da ilha</h2>
+          <p class="text-muted">O que costumam me perguntar antes de comprar ou vender. Toque para abrir.</p>
+        </header>
+        <div class="space-y-4">
+          <details id="guia-m2-no-campeche" class="guia bg-white rounded-2xl border border-escuro/10" data-slug="m2-no-campeche"
+                   data-titulo="Quanto custa o m² no Campeche em 2026? | Pedro Abdalla" data-descricao="O que faz o metro quadrado mudar no Campeche e como comparar imóveis antes de fazer uma proposta." data-origem="o guia sobre o m² no Campeche" data-refs="101,102,104">
+            <summary class="cursor-pointer p-5 md:p-6">
+              <h3 class="inline font-display font-bold text-lg md:text-xl">Quanto custa o m² no Campeche em 2026?</h3>
+              <p class="text-sm text-muted mt-2">O que faz o metro quadrado mudar no Campeche e como comparar imóveis antes de fazer uma proposta.</p>
+            </summary>
+            <article class="guia-texto px-5 md:px-6 pb-6">
+              <p>Não existe um preço único para o Campeche. Dois imóveis a poucas quadras um do outro podem ter valores bem diferentes. Antes de olhar número, vale entender o que pesa.</p><h4>Faixas de referência</h4><p class="nota">Valores de referência só para demonstração do site. Não são cotação nem pesquisa de mercado.</p><ul><li>Apartamento novo: R$ 11.000 a R$ 15.000 por m²</li><li>Apartamento usado: R$ 9.000 a R$ 12.000 por m²</li><li>Casa: R$ 7.000 a R$ 11.000 por m²</li><li>Terreno: R$ 1.500 a R$ 3.000 por m²</li></ul><h4>O que muda o valor</h4><ul><li>Distância a pé até a praia</li><li>Rua asfaltada ou de chão, e se alaga quando chove muito</li><li>Escritura e matrícula em dia</li><li>Posição do sol e vista</li><li>Vaga de garagem e estado de conservação</li><li>Ligação com rede de esgoto ou fossa</li></ul><h4>Como comparar sem se enganar</h4><p>Divida o preço pela área privativa, não pela área total. Compare com imóveis parecidos na mesma região e lembre que preço anunciado não é preço de venda. A diferença aparece na negociação.</p>
+              <h4>Imóveis relacionados (exemplos)</h4>
+              <ul class="relacionados"></ul>
+              <a href="#" target="_blank" rel="noopener" class="botao-guia inline-flex items-center gap-2 bg-zap text-white px-6 py-3 rounded-full font-semibold hover:bg-zap-hover mt-4">Falar no WhatsApp (48) 99664-4791</a>
+            </article>
+          </details>
+          <details id="guia-morar-no-ribeirao-da-ilha" class="guia bg-white rounded-2xl border border-escuro/10" data-slug="morar-no-ribeirao-da-ilha"
+                   data-titulo="Morar no Ribeirão da Ilha vale a pena? Prós, contras e preços | Pedro Abdalla" data-descricao="Como é viver no Ribeirão da Ilha: o que o bairro tem de bom, o que pesa no dia a dia e o que conferir antes de comprar." data-origem="o guia sobre o Ribeirão da Ilha" data-refs="103,105,108">
+            <summary class="cursor-pointer p-5 md:p-6">
+              <h3 class="inline font-display font-bold text-lg md:text-xl">Morar no Ribeirão da Ilha vale a pena? Prós, contras e preços</h3>
+              <p class="text-sm text-muted mt-2">Como é viver no Ribeirão da Ilha: o que o bairro tem de bom, o que pesa no dia a dia e o que conferir antes de comprar.</p>
+            </summary>
+            <article class="guia-texto px-5 md:px-6 pb-6">
+              <p>O Ribeirão é um dos cantos mais antigos de Florianópolis, de frente para a baía sul. Quem gosta costuma gostar muito. Mas não serve para todo mundo.</p><h4>O que pesa a favor</h4><ul><li>Mar calmo e pôr do sol na baía</li><li>Casario açoriano e clima de vila</li><li>Ostras e restaurantes à beira da água</li><li>Menos movimento que as praias de mar aberto</li></ul><h4>O que pesa contra</h4><ul><li>Fica longe do centro, e o trânsito piora na temporada</li><li>Comércio menor, muita coisa se resolve em outro bairro</li><li>A praia é de baía, não serve para quem quer onda</li><li>Aparece pouco imóvel à venda</li></ul><h4>Antes de comprar, confira</h4><ul><li>Se o imóvel tem matrícula ou só contrato de posse</li><li>Se está em terreno de marinha, o que envolve taxas com a União</li><li>Se há regra de preservação, principalmente nas casas antigas</li><li>Como é o esgoto e a água na rua</li></ul><h4>Preços</h4><p class="nota">Valores de referência só para demonstração do site. Não são cotação nem pesquisa de mercado.</p><ul><li>Casa: R$ 900 mil a R$ 2,2 milhões</li><li>Terreno: R$ 400 mil a R$ 800 mil</li></ul>
+              <h4>Imóveis relacionados (exemplos)</h4>
+              <ul class="relacionados"></ul>
+              <a href="#" target="_blank" rel="noopener" class="botao-guia inline-flex items-center gap-2 bg-zap text-white px-6 py-3 rounded-full font-semibold hover:bg-zap-hover mt-4">Falar no WhatsApp (48) 99664-4791</a>
+            </article>
+          </details>
+          <details id="guia-documentos-para-financiar" class="guia bg-white rounded-2xl border border-escuro/10" data-slug="documentos-para-financiar"
+                   data-titulo="Casa financiável no sul da ilha: o que o banco pede de documento | Pedro Abdalla" data-descricao="Lista dos documentos que o banco costuma pedir do comprador, do imóvel e do vendedor para financiar." data-origem="o guia sobre documentos para financiamento" data-refs="101,104,107">
+            <summary class="cursor-pointer p-5 md:p-6">
+              <h3 class="inline font-display font-bold text-lg md:text-xl">Casa financiável no sul da ilha: o que o banco pede de documento</h3>
+              <p class="text-sm text-muted mt-2">Lista dos documentos que o banco costuma pedir do comprador, do imóvel e do vendedor para financiar.</p>
+            </summary>
+            <article class="guia-texto px-5 md:px-6 pb-6">
+              <p>O banco analisa três coisas: quem compra, o imóvel e quem vende. Se um dos três tiver pendência, o financiamento para. A lista muda de banco para banco, então confirme no seu.</p><h4>De quem compra</h4><ul><li>RG e CPF</li><li>Certidão de nascimento ou de casamento</li><li>Comprovante de residência</li><li>Comprovante de renda: holerites, ou extratos e declaração do Imposto de Renda para autônomo</li><li>Extrato do FGTS, se for usar</li></ul><h4>Do imóvel</h4><ul><li>Matrícula atualizada no cartório de registro de imóveis</li><li>Certidão de ônus, que mostra se há dívida ou penhora</li><li>Situação do IPTU</li><li>Habite-se e construção averbada na matrícula</li><li>Declaração de quitação do condomínio, quando houver</li></ul><h4>De quem vende</h4><ul><li>Documentos pessoais e estado civil</li><li>Certidões pedidas pelo banco, como trabalhista, federal e de protestos</li></ul><h4>Atenção aqui no sul da ilha</h4><p>Há imóveis vendidos só com contrato de posse, sem matrícula. Em geral o banco não financia esse tipo. Pergunte isso antes de se apaixonar pela casa. O banco também faz a própria vistoria e pode avaliar por um valor diferente do pedido, e o financiamento é calculado sobre a avaliação dele ou o preço, o que for menor.</p>
+              <h4>Imóveis relacionados (exemplos)</h4>
+              <ul class="relacionados"></ul>
+              <a href="#" target="_blank" rel="noopener" class="botao-guia inline-flex items-center gap-2 bg-zap text-white px-6 py-3 rounded-full font-semibold hover:bg-zap-hover mt-4">Falar no WhatsApp (48) 99664-4791</a>
+            </article>
+          </details>
+          <details id="guia-avaliacao-para-vender-no-campeche" class="guia bg-white rounded-2xl border border-escuro/10" data-slug="avaliacao-para-vender-no-campeche"
+                   data-titulo="Quer vender seu imóvel no Campeche? Como é feita a avaliação | Pedro Abdalla" data-descricao="Passo a passo de uma avaliação de imóvel no Campeche e o que separar antes de chamar o corretor." data-origem="o guia sobre avaliação de imóvel" data-refs="101,102,104">
+            <summary class="cursor-pointer p-5 md:p-6">
+              <h3 class="inline font-display font-bold text-lg md:text-xl">Quer vender seu imóvel no Campeche? Como é feita a avaliação</h3>
+              <p class="text-sm text-muted mt-2">Passo a passo de uma avaliação de imóvel no Campeche e o que separar antes de chamar o corretor.</p>
+            </summary>
+            <article class="guia-texto px-5 md:px-6 pb-6">
+              <p>Preço alto demais deixa o imóvel parado, e anúncio velho perde força. Preço baixo demais é dinheiro que fica na mesa. A avaliação serve para achar o meio.</p><h4>Como funciona</h4><ol><li>Visita ao imóvel, para ver estado, sol, vista e acabamento.</li><li>Conferência dos documentos.</li><li>Comparação com imóveis parecidos da região, olhando os vendidos e os que estão anunciados.</li><li>Ajuste pelo que o seu tem a mais ou a menos.</li><li>Conversa sobre o preço de anúncio e o mínimo que você aceita.</li></ol><h4>Separe antes</h4><ul><li>Matrícula ou contrato de compra</li><li>Carnê do IPTU</li><li>Metragem do terreno e da construção</li><li>Valor do condomínio, se tiver</li><li>Reformas que você fez e quando</li></ul><h4>O que ajuda a vender</h4><p>Consertar o que é barato e aparece, como pintura, torneira pingando e jardim. Fotografar de dia, com a casa arrumada. E deixar os documentos em ordem, porque comprador com financiamento não espera muito.</p>
+              <h4>Imóveis relacionados (exemplos)</h4>
+              <ul class="relacionados"></ul>
+              <a href="#" target="_blank" rel="noopener" class="botao-guia inline-flex items-center gap-2 bg-zap text-white px-6 py-3 rounded-full font-semibold hover:bg-zap-hover mt-4">Falar no WhatsApp (48) 99664-4791</a>
+            </article>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= VENDER ================= -->
     <section id="vender" class="py-16 md:py-20 bg-escuro text-white text-center">
       <div class="max-w-2xl mx-auto px-4">
@@ -501,7 +578,8 @@
       </a>
 
       <p class="mt-8 text-xs text-white/35">
-        &copy; <span id="ano"></span> Pedro Abdalla. Todos os direitos reservados.
+        &copy; <span id="ano"></span> Pedro Abdalla. Todos os direitos reservados.<br>
+        Vídeo de fundo: The Forge Creators via Pexels
       </p>
     </div>
   </footer>
@@ -893,12 +971,75 @@
     }
 
     // ============================================================
+    // VÍDEO DO TOPO
+    // ============================================================
+    // Só carrega em tela grande, com internet boa e sem pedido de menos movimento.
+    // Nos outros casos fica a foto.
+    function carregarVideoTopo() {
+      const video = document.getElementById('video-topo');
+      const conexao = navigator.connection || {};
+      const telaPequena = window.matchMedia('(max-width: 767px)').matches;
+      const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const internetFraca = conexao.saveData || /2g|3g/.test(conexao.effectiveType || '');
+      if (telaPequena || menosMovimento || internetFraca) return;
+      video.muted = true;
+      video.src = video.dataset.video;
+      video.play().catch(() => {}); // se o navegador não deixar tocar, fica a foto
+    }
+
+    // ============================================================
+    // GUIAS
+    // ============================================================
+    // Cada guia tem título, descrição e endereço próprios (#guias/nome).
+    // Quando virar site de verdade, o endereço passa a ser /guias/nome.
+    function montarGuias() {
+      const metaDescricao = document.querySelector('meta[name="description"]');
+      const tituloPadrao = document.title;
+      const descricaoPadrao = metaDescricao.content;
+      const guias = [...document.querySelectorAll('.guia')];
+
+      guias.forEach(guia => {
+        const refs = guia.dataset.refs.split(',');
+        guia.querySelector('.relacionados').innerHTML = IMOVEIS
+          .filter(imovel => refs.includes(imovel.ref) && imovel.status !== 'vendido')
+          .map(imovel => `<li><a href="#imoveis">Ref. ${escaparHtml(imovel.ref)}: ${escaparHtml(imovel.nome)}, ${formatarValor(imovel.valor)}</a></li>`)
+          .join('');
+        guia.querySelector('.botao-guia').href = montarLinkWhatsapp(
+          `Oi, Pedro! Vim pelo seu site, li ${guia.dataset.origem} e quero saber mais.`);
+
+        guia.addEventListener('toggle', () => {
+          if (guia.open) {
+            document.title = guia.dataset.titulo;
+            metaDescricao.content = guia.dataset.descricao;
+            history.replaceState(null, '', `#guias/${guia.dataset.slug}`);
+          } else if (!guias.some(g => g.open)) {
+            document.title = tituloPadrao;
+            metaDescricao.content = descricaoPadrao;
+          }
+        });
+      });
+
+      // Link direto para um guia: abre e rola até ele.
+      const abrirPeloEndereco = () => {
+        const guia = document.getElementById('guia-' + location.hash.replace('#guias/', ''));
+        if (location.hash.startsWith('#guias/') && guia) {
+          guia.open = true;
+          guia.scrollIntoView();
+        }
+      };
+      window.addEventListener('hashchange', abrirPeloEndereco);
+      abrirPeloEndereco();
+    }
+
+    // ============================================================
     // INICIALIZAÇÃO
     // ============================================================
     document.getElementById('ano').textContent = new Date().getFullYear();
     aplicarLinksWhatsapp();
     montarFiltros();
     renderizarImoveis();
+    montarGuias();
+    carregarVideoTopo();
     if (window.lucide) lucide.createIcons();
   </script>
 
