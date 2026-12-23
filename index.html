@@ -4,8 +4,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedro Abdalla | Imóveis no sul de Florianópolis</title>
-  <meta name="description" content="Corretor de imóveis no sul de Florianópolis. Campeche e Ribeirão da Ilha. CRECI 77116F, House Floripa Real Estate.">
+  <title>Pedro Abdalla | Imóveis no Campeche e Ribeirão da Ilha, Florianópolis</title>
+  <meta name="description" content="Corretor especializado no sul de Florianópolis. Imóveis à venda no Campeche e no Ribeirão da Ilha, com acompanhamento do início ao fim. CRECI 77116F.">
+  <meta property="og:title" content="Pedro Abdalla | Imóveis no Campeche e Ribeirão da Ilha, Florianópolis">
+  <meta property="og:description" content="Corretor especializado no sul de Florianópolis. Imóveis à venda no Campeche e no Ribeirão da Ilha, com acompanhamento do início ao fim. CRECI 77116F.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -25,6 +27,7 @@
             'escuro-2': '#101611',    // verde quase preto, textos e overlays
             'escuro-3': '#324336',    // verde médio, apoio
             ouro: '#C79F62',          // dourado/champanhe, destaque
+            'ouro-escuro': '#7D5F2A', // dourado para texto pequeno em fundo claro
             'ouro-hover': '#C09B5E',
             bg: '#FFFFFF',            // branco, seções claras
             areia: '#F7F4EF',         // bege muito claro, fundo de apoio
@@ -58,8 +61,6 @@
   </style>
 </head>
 <body class="font-sans text-ink antialiased bg-bg">
-  <div role="note" style="background:#C79F62;color:#0F2113;text-align:center;font:600 13px/1.4 Quicksand,Arial,sans-serif;padding:8px 12px;">Site de demonstração. Imóveis, preços e depoimentos são exemplos.</div>
-
 
   <!-- Atalho para quem navega por teclado / leitor de tela -->
   <a href="#conteudo"
@@ -67,12 +68,14 @@
     Pular para o conteúdo
   </a>
 
+  <div role="note" style="background:#C79F62;color:#0F2113;text-align:center;font:600 13px/1.4 Quicksand,Arial,sans-serif;padding:8px 12px;">Site de demonstração. Imóveis, preços e depoimentos são exemplos.</div>
+
   <!-- ================= HEADER ================= -->
   <header class="sticky top-0 z-50 bg-escuro/95 backdrop-blur text-white border-b border-ouro/30">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3" aria-label="Navegação principal">
       <a href="#topo" class="leading-tight shrink-0">
         <span class="block font-display font-bold text-lg tracking-wide">Pedro Abdalla</span>
-        <span class="block text-[11px] text-ouro tracking-wider">CRECI 77116F · Sul da Ilha</span>
+        <span class="block text-xs font-semibold text-ouro tracking-wider">CRECI 77116F · Sul da Ilha</span>
       </a>
 
       <button id="menu-toggle" class="md:hidden p-2 -mr-2"
@@ -119,18 +122,19 @@
     <section id="topo" class="relative bg-escuro text-white bg-cover bg-center"
              style="background-image: url('https://images.unsplash.com/photo-1762254923872-5bdc4210eb90?auto=format&fit=crop&w=1600&q=70');">
       <div class="absolute inset-0 bg-escuro/85" aria-hidden="true"></div>
-      <div class="relative max-w-4xl mx-auto px-4 py-24 md:py-36 text-center">
+      <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-10 items-center text-center lg:text-left">
+        <div>
         <p class="uppercase tracking-[0.25em] text-xs md:text-sm text-ouro mb-5">
           Campeche · Ribeirão da Ilha
         </p>
         <h1 class="font-display text-3xl md:text-5xl font-bold mb-5 leading-tight">
           Imóveis à venda no <em class="italic text-ouro font-medium">sul da ilha</em>
         </h1>
-        <p class="text-lg md:text-xl mb-9 text-white/80 max-w-2xl mx-auto">
+        <p class="text-lg md:text-xl mb-9 text-white/80 max-w-2xl mx-auto lg:mx-0">
           Sou o Pedro, corretor aqui no sul de Florianópolis. Conheço os bairros,
           os valores que estão sendo praticados e o que entra no mercado antes de virar anúncio.
         </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
           <a href="#imoveis"
              class="inline-flex items-center justify-center gap-2 bg-ouro text-escuro px-8 py-3 rounded-full font-semibold hover:bg-ouro-hover">
             <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
@@ -142,6 +146,10 @@
             Falar comigo
           </a>
         </div>
+          <p class="mt-8 text-sm text-white/70">CRECI 77116F · House Floripa Real Estate · Campeche e Ribeirão da Ilha</p>
+        </div>
+        <img src="assets/placeholders/campeche.jpg" alt="Praia do Campeche, em Florianópolis"
+             class="hidden lg:block w-full aspect-[4/3] object-cover object-bottom rounded-2xl ring-1 ring-ouro/40" width="600" height="400">
       </div>
     </section>
 
@@ -237,7 +245,7 @@
           <p class="uppercase tracking-[0.2em] text-xs text-ouro mb-4">Quem vai te atender</p>
           <h2 class="font-display text-2xl md:text-4xl font-bold mb-5">Pedro Abdalla</h2>
 
-          <div class="space-y-4 text-white/75 leading-relaxed">
+          <div class="space-y-4 text-white/75 leading-relaxed max-w-[720px]">
             <p>
               Sou corretor de imóveis e trabalho só com o sul de Florianópolis. Meu dia é procurar
               boa oportunidade de venda aqui na região, e isso passa por saber o que muda de uma
@@ -299,10 +307,10 @@
              O script que transforma os blockquotes em vídeo está no fim da página,
              carregado uma única vez. Se ele não carregar, o link abaixo continua valendo. -->
         <div class="grid md:grid-cols-2 gap-6 justify-items-center">
-          <blockquote class="instagram-media" data-instgrm-captioned
+          <blockquote class="instagram-media"
                       data-instgrm-permalink="https://www.instagram.com/reel/Db3S2HdOg0s/?utm_source=ig_embed&utm_campaign=loading"
                       data-instgrm-version="14"
-                      style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:326px; padding:0; width:99.375%;">
+                      style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:360px; min-width:326px; padding:0; width:99.375%;">
             <div style="padding:24px; text-align:center;">
               <a href="https://www.instagram.com/reel/Db3S2HdOg0s/" target="_blank" rel="noopener"
                  style="color:#0F2113; font-weight:600;">
@@ -311,10 +319,10 @@
             </div>
           </blockquote>
 
-          <blockquote class="instagram-media" data-instgrm-captioned
+          <blockquote class="instagram-media"
                       data-instgrm-permalink="https://www.instagram.com/reel/Dbvw1dMPkmH/?utm_source=ig_embed&utm_campaign=loading"
                       data-instgrm-version="14"
-                      style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:326px; padding:0; width:99.375%;">
+                      style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:360px; min-width:326px; padding:0; width:99.375%;">
             <div style="padding:24px; text-align:center;">
               <a href="https://www.instagram.com/reel/Dbvw1dMPkmH/" target="_blank" rel="noopener"
                  style="color:#0F2113; font-weight:600;">
@@ -327,7 +335,7 @@
         <div class="text-center mt-10">
           <a href="https://www.instagram.com/pedro.imoveisfloripa/" target="_blank" rel="noopener"
              class="inline-flex items-center gap-2 border-2 border-escuro text-escuro px-6 py-3 rounded-full font-semibold hover:bg-escuro hover:text-white">
-            <i data-lucide="instagram" class="w-5 h-5" aria-hidden="true"></i>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             Ver mais no Instagram
           </a>
         </div>
@@ -409,6 +417,16 @@
       </div>
     </section>
 
+    <!-- ================= VENDER ================= -->
+    <section id="vender" class="py-16 md:py-20 bg-escuro text-white text-center">
+      <div class="max-w-2xl mx-auto px-4">
+        <h2 class="font-display text-2xl md:text-4xl font-bold mb-4">Quer vender seu imóvel no sul da ilha?</h2>
+        <p class="text-white/80 mb-8">Faço a avaliação pelo valor que o mercado está pagando no Campeche e no Ribeirão da Ilha, sem compromisso. Me manda bairro, tipo e metragem que eu te retorno.</p>
+        <a id="botao-avaliar" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-ouro text-escuro px-8 py-3 rounded-full font-semibold hover:bg-ouro-hover">Avaliar meu imóvel</a>
+      </div>
+    </section>
+
     <!-- ================= CONTATO ================= -->
     <section id="contato" class="py-16 md:py-20 bg-areia">
       <div class="max-w-4xl mx-auto px-4 text-center">
@@ -427,18 +445,18 @@
         <ul class="grid sm:grid-cols-3 gap-6 text-sm">
           <li class="flex flex-col items-center gap-2">
             <i data-lucide="phone" class="w-5 h-5 text-ouro" aria-hidden="true"></i>
-            <a data-whatsapp href="#" target="_blank" rel="noopener" class="hover:text-ouro">
+            <a href="tel:+5548996644791" class="hover:text-ouro">
               (48) 99664-4791
             </a>
           </li>
           <li class="flex flex-col items-center gap-2">
-            <i data-lucide="instagram" class="w-5 h-5 text-ouro" aria-hidden="true"></i>
+            <svg class="w-5 h-5 text-ouro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             <a href="https://www.instagram.com/pedro.imoveisfloripa/" target="_blank" rel="noopener"
                class="hover:text-ouro">@pedro.imoveisfloripa</a>
           </li>
           <li class="flex flex-col items-center gap-2">
             <i data-lucide="map-pin" class="w-5 h-5 text-ouro" aria-hidden="true"></i>
-            <span class="text-muted">Rod. SC-405, 4397, sala 213<br>Campeche, Florianópolis/SC</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rod.+SC-405,+4397,+Campeche,+Florian%C3%B3polis+SC" target="_blank" rel="noopener" class="text-muted underline hover:text-escuro">Rod. SC-405, 4397, sala 213<br>Campeche, Florianópolis/SC</a>
           </li>
         </ul>
       </div>
@@ -457,7 +475,7 @@
           <a href="https://www.instagram.com/pedro.imoveisfloripa/" target="_blank" rel="noopener"
              class="inline-flex p-2 rounded-full bg-white/10 hover:bg-ouro hover:text-escuro"
              aria-label="Instagram do Pedro Abdalla">
-            <i data-lucide="instagram" class="w-5 h-5" aria-hidden="true"></i>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </li>
         <li>
@@ -504,7 +522,10 @@
     const WHATSAPP_NUMERO = "5548996644791";
 
     // Mensagem padrão dos botões gerais (header, hero, contato, rodapé, flutuante).
-    const WHATSAPP_MENSAGEM = "Olá Pedro! Vim pelo seu site e gostaria de saber mais sobre os imóveis do sul da ilha.";
+    const WHATSAPP_MENSAGEM = "Oi, Pedro! Procuro imóvel no sul da ilha. Bairro: ___ · Tipo: ___ · Faixa de valor: ___";
+
+    // Mensagem do botão "Avaliar meu imóvel".
+    const MENSAGEM_VENDER = "Oi, Pedro! Quero vender meu imóvel. Bairro: ___ · Tipo: ___ · Metragem: ___";
 
     // Bairro que vem selecionado quando a página abre.
     const FILTRO_INICIAL = "Todos";
@@ -520,6 +541,7 @@
     //
     // status aceita: "disponivel" | "reservado" | "vendido"
     // quartos: use 0 para terreno (a informação some do card sozinha)
+    // banheiros, vagas e financiavel: se não preencher, somem do card
     // ref: código curto exibido no card (ex: "101"), só pra identificar o imóvel
     //   numa conversa ou anúncio, sem precisar repetir o nome inteiro
     const IMOVEIS = [
@@ -531,6 +553,9 @@
         valor: 2480000,
         quartos: 4,
         metragem: 320,
+        banheiros: 5,
+        vagas: 3,
+        financiavel: true,
         descricao: "Pé na areia, com piscina aquecida e vista aberta pro mar. Quatro suítes e garagem para três carros.",
         imagem_url: "assets/placeholders/casa-piscina.jpg",
         status: "disponivel",
@@ -543,6 +568,9 @@
         valor: 1480000,
         quartos: 3,
         metragem: 180,
+        banheiros: 3,
+        vagas: 3,
+        financiavel: true,
         descricao: "Terraço com churrasqueira e vista pra Ilha do Campeche. Três vagas de garagem.",
         imagem_url: "assets/placeholders/cobertura-vista.jpg",
         status: "disponivel",
@@ -555,6 +583,9 @@
         valor: 1850000,
         quartos: 4,
         metragem: 260,
+        banheiros: 4,
+        vagas: 2,
+        financiavel: true,
         descricao: "Casa em condomínio fechado, cercada de mata nativa, com acesso à baía.",
         imagem_url: "assets/placeholders/casa-design.jpg",
         status: "reservado",
@@ -567,6 +598,9 @@
         valor: 890000,
         quartos: 2,
         metragem: 78,
+        banheiros: 2,
+        vagas: 1,
+        financiavel: true,
         descricao: "Prédio entregue este ano, com piscina e academia. A três quadras da areia.",
         imagem_url: "assets/placeholders/apartamento.jpg",
         status: "disponivel",
@@ -579,6 +613,9 @@
         valor: 1150000,
         quartos: 3,
         metragem: 165,
+        banheiros: 2,
+        vagas: 2,
+        financiavel: true,
         descricao: "Rua tranquila, varanda voltada pro costão e quintal com árvores grandes.",
         imagem_url: "assets/placeholders/casa.jpg",
         status: "disponivel",
@@ -603,6 +640,9 @@
         valor: 360000,
         quartos: 1,
         metragem: 42,
+        banheiros: 1,
+        vagas: 1,
+        financiavel: true,
         descricao: "Mobiliado e com histórico de locação por temporada. Já entra rendendo.",
         imagem_url: "assets/placeholders/studio-predio.jpg",
         status: "disponivel",
@@ -615,6 +655,9 @@
         valor: 2100000,
         quartos: 3,
         metragem: 210,
+        banheiros: 2,
+        vagas: 1,
+        financiavel: true,
         descricao: "Casa histórica restaurada, de frente pra baía sul. Aparece pouca coisa assim por aqui.",
         imagem_url: "assets/placeholders/casa-acoriana.jpg",
         status: "vendido",
@@ -643,6 +686,7 @@
     function aplicarLinksWhatsapp() {
       const link = montarLinkWhatsapp(WHATSAPP_MENSAGEM);
       document.querySelectorAll('[data-whatsapp]').forEach(el => { el.href = link; });
+      document.getElementById('botao-avaliar').href = montarLinkWhatsapp(MENSAGEM_VENDER);
     }
 
     // Escapa texto para não quebrar o HTML (importante quando os dados virarem planilha).
@@ -725,7 +769,7 @@
 
       // Imóvel vendido não tem botão de contato ativo.
       const botao = config.contatoAtivo
-        ? `<button type="button" data-imovel="${nome}" data-bairro="${bairro}"
+        ? `<button type="button" data-imovel="${nome}" data-bairro="${bairro}" data-ref="${ref}"
                    class="w-full inline-flex items-center justify-center gap-2 bg-zap text-white rounded-full py-2.5 text-sm font-semibold hover:bg-zap-hover">
              <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
              Tenho interesse
@@ -746,7 +790,7 @@
           </div>
 
           <div class="p-5 flex flex-col grow">
-            <p class="text-xs uppercase tracking-wider text-ouro font-semibold mb-1">${bairro} · ${tipo}</p>
+            <p class="text-[13px] uppercase tracking-wider text-ouro-escuro font-bold mb-1">${bairro} · ${tipo}</p>
             <h3 class="font-display font-bold text-lg mb-2 leading-snug">${nome}</h3>
             <p class="text-sm text-muted mb-4 grow">${descricao}</p>
 
@@ -756,11 +800,25 @@
                 <i data-lucide="ruler" class="w-4 h-4 text-ouro" aria-hidden="true"></i>
                 ${Number(imovel.metragem) || "?"} m²
               </li>
+              ${Number(imovel.banheiros) > 0 ? `<li>${Number(imovel.banheiros)} ${Number(imovel.banheiros) === 1 ? "banheiro" : "banheiros"}</li>` : ""}
+              ${Number(imovel.vagas) > 0 ? `<li>${Number(imovel.vagas)} ${Number(imovel.vagas) === 1 ? "vaga" : "vagas"}</li>` : ""}
+              ${imovel.financiavel ? "<li>Financiável</li>" : ""}
             </ul>
 
             <p class="font-display font-bold text-xl text-escuro mb-4">${formatarValor(imovel.valor)}</p>
             ${botao}
           </div>
+        </li>`;
+    }
+
+    // Último card da vitrine, para quem não achou o que queria.
+    function montarCardChamada() {
+      return `
+        <li class="rounded-2xl bg-escuro text-white p-8 flex flex-col justify-center text-center">
+          <h3 class="font-display font-bold text-xl mb-3">Não achou o que procura?</h3>
+          <p class="text-white/75 text-sm mb-6">Boa parte dos imóveis do sul da ilha vende antes do anúncio. Me conta o que você busca.</p>
+          <a href="${montarLinkWhatsapp(WHATSAPP_MENSAGEM)}" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 bg-zap text-white rounded-full py-2.5 text-sm font-semibold hover:bg-zap-hover">Chamar no WhatsApp</a>
         </li>`;
     }
 
@@ -771,7 +829,7 @@
         const bairro = botao.dataset.bairro;
         botao.setAttribute('aria-label', `Falar no WhatsApp sobre ${nome}, no bairro ${bairro}`);
         botao.addEventListener('click', () => {
-          const mensagem = `Olá Pedro! Tenho interesse no imóvel "${nome}", no ${bairro}. Ainda está disponível?`;
+          const mensagem = `Oi, Pedro! Tenho interesse no imóvel Ref. ${botao.dataset.ref} (${bairro}). Pode me passar mais detalhes?`;
           window.open(montarLinkWhatsapp(mensagem), '_blank', 'noopener');
         });
       });
@@ -789,7 +847,7 @@
         elGrid.classList.add('hidden');
         elVazio.classList.remove('hidden');
       } else {
-        elGrid.innerHTML = visiveis.map(montarCardImovel).join("");
+        elGrid.innerHTML = visiveis.map(montarCardImovel).join("") + montarCardChamada();
         elGrid.classList.remove('hidden');
         elVazio.classList.add('hidden');
         ativarBotoesInteresse();
